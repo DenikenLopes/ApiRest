@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar Tarefas</title>
+    <link rel="stylesheet" th:href="@{/css/consultar.css}"> <!--th:href="@{/css/consultar.css}"-->
+</head>
+<body>
+    <div class="container">
+        <h2>Consultar Tarefas</h2>
+
+        <!-- Campo de filtro -->
+        <form th:action="@{/consultar}" method="get" class="filtro">
+            <input type="text" id="id" name="id" placeholder="Filtrar por ID">
+            <button type="submit">Filtrar</button>
+        </form>
+
+        <!-- Tabela de tarefas -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Data</th>
+                    <th>Responsável</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Exemplo estático -->
+                <!-- Quando usar Thymeleaf: th:each="tarefa : ${tarefas}" -->
+                <tr th:each="tarefa : ${tarefas}">
+                    <td th:text="${tarefa.id}">1</td>
+                    <td th:text="${tarefa.nome}">Reunião do projeto</td>
+                    <td th:text="${tarefa.data}">2025-10-15</td>
+                    <td th:text="${tarefa.responsavel}">Deniken</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Botão voltar -->
+        <a th:href="@{/}" class="voltar">Voltar</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Atividade</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Cadastro de Atividade</h2>
+
+        <form th:action="@{/enviar}" method="post">
+            <label for="nome">Nome:</label><br>
+            <input type="text" id="nome" name="nome" placeholder="Digite o nome" required>
+
+            <label for="data">Data:</label><br>
+            <input type="date" id="data" name="data" required>
+
+            <label for="responsavel">Responsável:</label><br>
+            <input type="text" id="responsavel" name="responsavel" placeholder="Digite o responsável" required>
+
+            <button type="submit">Enviar</button>
+			<!-- Botão voltar -->
+			<a th:href="@{/}" class="voltar">Voltar</a>
+        </form>
+
+        <div th:if="${mensagem}" class="mensagem">
+            <p th:text="${mensagem}"></p>
+        </div>
+    </div>
+</body>
+</html>
